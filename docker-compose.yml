@@ -23,5 +23,31 @@ services:
       retries: 10
     restart: unless-stopped
 
+  backend:
+    build: ./library-app-backend
+    container_name: library-backend
+    env_file:
+      - ./library-app-backend/.env
+    environment:
+      DB_HOST: db
+    ports:
+      - '3000:3000'
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./library-app-frontend
+      args:
+        VITE_API_URL: http://localhost:3000/api
+    container_name: library-frontend
+    ports:
+      - '80:80'
+    depends_on:
+      - backend
+    restart: unless-stopped
+
 volumes:
   pgdata:
