@@ -45,30 +45,30 @@
                                            │
                                            ▼
                             ┌──────────────────────────────┐
-                            │  API layer  (api/)            │
-                            │  ── Pydantic validation        │
-                            │  ── response_model             │
-                            │  ── exception → HTTP           │
+                            │  API layer  (api/)           │
+                            │  ── Pydantic validation      │
+                            │  ── response_model           │
+                            │  ── exception → HTTP         │
+                            └──────────────┬───────────────┘
+                                           │
+                                           ▼
+                            ┌──────────────────────────────┐
+                            │  Service layer  (service/)   │
+                            │  ── business rules           │
+                            │  ── commit / refresh         │
+                            │  ── domain exceptions        │
                             └──────────────┬────────────────┘
                                            │
                                            ▼
                             ┌──────────────────────────────┐
-                            │  Service layer  (service/)     │
-                            │  ── business rules             │
-                            │  ── commit / refresh           │
-                            │  ── domain exceptions          │
-                            └──────────────┬────────────────┘
+                            │ Repository layer(repository/)│
+                            │ ── SQL via SQLAlchemy ORM    │
+                            │ ── no commit                 │
+                            └──────────────┬───────────────┘
                                            │
                                            ▼
                             ┌──────────────────────────────┐
-                            │  Repository layer  (repository/)│
-                            │  ── SQL via SQLAlchemy ORM     │
-                            │  ── no commit                  │
-                            └──────────────┬────────────────┘
-                                           │
-                                           ▼
-                            ┌──────────────────────────────┐
-                            │  PostgreSQL 16 (db)            │
+                            │  PostgreSQL 16 (db)          │
                             └──────────────────────────────┘
 ```
 
